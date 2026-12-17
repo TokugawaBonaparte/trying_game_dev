@@ -8,11 +8,12 @@
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Text.hpp>
 #include "Terrain.hpp"
+#include "credits.hpp"
 using namespace std;
 using namespace sf;
 int main(){
     float plyr_hp;
-    bool entity_alive = true; // TEMPO
+    bool entity_alive = 1; // TEMPO
     // Texture battle_background_loading("assets\\background.png");
     // Sprite battle_background(battle_background_loading);    
     Music main_menu_song;
@@ -29,13 +30,10 @@ int main(){
     main_menu_song.setVolume(50.0f);
     main_menu_song.play();
 
-
-
     Font font("assets\\font\\adler\\adler.ttf");
     Text main_menu_text_1(font);
     Text Defeat_Screen_text(font);
     Text Victory_Screen_text(font);
-
     Texture main_menu_bg_loading;
     if(! main_menu_bg_loading.loadFromFile("assets\\main_menu.png")) return -1;
     sf::Sprite main_menu_bg(main_menu_bg_loading);
@@ -198,26 +196,36 @@ int main(){
         case Victory_Screen:
             battle_song.stop();
             window.setView(window.getDefaultView());
-            Victory_Screen_text.setString("You Won ! \n Viva la Italia !");
+            Victory_Screen_text.setString("You Won ! \nViva la Italia !");
             window.draw(Victory_Screen_text);
             if(Keyboard::isKeyPressed(Keyboard::Key::Space)){
                 current_status = Credits_Screen;
                 victory_song.stop();
                 credits_song.play();
             }
+            if(Keyboard::isKeyPressed(Keyboard::Key::Escape)){
+                current_status = Main_Menu;
+                main_menu_song.play();
+                credits_song.stop();
+            }
             break;
         case Defeat_Screen:
             battle_song.stop();
             window.setView(window.getDefaultView());
-            Defeat_Screen_text.setString("Defeat. \n siamo stati sconfitti, moriamo tutti");
+            Defeat_Screen_text.setString("Defeat. \nsiamo stati sconfitti, moriamo tutti");
             window.draw(Defeat_Screen_text);
             if(Keyboard::isKeyPressed(Keyboard::Key::Space)){
                 current_status = Credits_Screen;
                 credits_song.play();
-
+            }
+            if(Keyboard::isKeyPressed(Keyboard::Key::Escape)){
+                current_status = Main_Menu;
+                main_menu_song.play();
+                credits_song.stop();
             }
             break;
         case Credits_Screen:
+            credits_roll(window,delta_time);
             if(Keyboard::isKeyPressed(Keyboard::Key::Escape)){
                 current_status = Main_Menu;
                 main_menu_song.play();

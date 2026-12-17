@@ -63,14 +63,14 @@ void class_player::plr_mov(float& delta_time){
     if(melee_mode) v_X = 200.0f;
     else v_X = 150;
     if(Keyboard::isKeyPressed((Keyboard::Key::W))){ // IMP
-        if(Keyboard::isKeyPressed(Keyboard::Key::RShift)) {
+        if(Keyboard::isKeyPressed(Keyboard::Key::LShift)) {
             v_X += 50.0f;
         }
         soldier_body.move({v_X*delta_time,0.0f}); 
         turn_soldier_right();
     }
     if(Keyboard::isKeyPressed(Keyboard::Key::S)){
-        if(Keyboard::isKeyPressed(Keyboard::Key::RShift)){
+        if(Keyboard::isKeyPressed(Keyboard::Key::LShift)){
             v_X += 50.0f;
         }
         soldier_body.move({-v_X*delta_time,0.0f});
